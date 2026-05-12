@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al Tuqa — Islamic Luxury Fashion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            matte: '#1a1a1a',
+            cream: '#F5F0EB',
+            warmWhite: '#FAF8F5',
+            sand: '#C4B098',
+            gold: '#B8963E',
+            goldLight: '#D4B86A',
+            muted: '#8A8580',
+            softGray: '#E8E3DD',
+            olive: '#6B7B3A',
+            oliveDark: '#4A5528',
+            ivory: '#FFFFF0',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+            elegant: ['Cormorant Garamond', 'serif'],
+            luxury: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #FAF8F5; color: #1a1a1a; overflow-x: hidden; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F0EB; }
+    ::-webkit-scrollbar-thumb { background: #C4B098; border-radius: 3px; }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes revealLine {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+    }
+
+    .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+    .animate-fade-in { animation: fadeIn 1.2s ease-out forwards; }
+    .animate-slide-in { animation: slideIn 0.8s ease-out forwards; }
+    .animate-scale-in { animation: scaleIn 0.8s ease-out forwards; }
+    .animate-marquee { animation: marquee 30s linear infinite; }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-800 { animation-delay: 0.8s; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.92); transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+    /* Hero Section */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(26,26,26,0.7) 0%, rgba(26,26,26,0.3) 50%, rgba(26,26,26,0.5) 100%);
+    }
+
+    /* Product Card Hover */
+    .product-card { transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-card:hover .quick-view { transform: translateY(0); opacity: 1; }
+    .product-img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product-overlay { opacity: 0; transition: opacity 0.4s ease; }
+    .quick-view { transform: translateY(20px); opacity: 0; transition: all 0.4s ease 0.1s; }
+
+    /* Collection Card */
+    .collection-card:hover .collection-img { transform: scale(1.08); }
+    .collection-card:hover .collection-overlay { background: rgba(26,26,26,0.35); }
+    .collection-img { transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .collection-overlay { transition: background 0.5s ease; }
+
+    /* Nav Styles */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #B8963E;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Golden Divider */
+    .gold-divider {
+      width: 60px;
+      height: 1px;
+      background: #B8963E;
+    }
+
+    /* Islamic Pattern Overlay */
+    .islamic-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23B8963E' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+
+    /* AT Monogram */
+    .at-monogram {
+      width: 44px;
+      height: 44px;
+      position: relative;
+    }
+    .at-monogram svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Crescent accent */
+    .crescent-accent {
+      position: relative;
+    }
+    .crescent-accent::before {
+      content: '☽';
+      position: absolute;
+      font-size: 8px;
+      color: #B8963E;
+      top: -2px;
+      right: -10px;
+      opacity: 0.6;
+    }
+
+    /* Shimmer Effect */
+    .shimmer-text {
+      background: linear-gradient(90deg, #B8963E, #D4B86A, #B8963E, #D4B86A);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    /* Toast */
+    .toast {
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+    .toast.hiding {
+      animation: fadeIn 0.3s ease-out reverse forwards;
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background: #1a1a1a;
+      color: #FAF8F5;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(184,150,62,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { background: #2a2a2a; }
+
+    .btn-gold {
+      background: #B8963E;
+      color: #FAF8F5;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover { background: #a07e2e; }
+
+    /* Cursor follower */
+    .cursor-follower {
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(184,150,62,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-follower.hover {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(184,150,62,0.8);
+      background: rgba(184,150,62,0.05);
+    }
+
+    @media (max-width: 768px) {
+      .cursor-follower { display: none; }
+    }
+
+    /* Smooth image loading */
+    .img-load {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .img-load.loaded { opacity: 1; }
+  </style>
+</head>
+<body class="bg-warmWhite">
+
+  <!-- Custom Cursor -->
+  <div class="cursor-follower" id="cursor"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[9999] flex flex-col gap-3"></div>
+
+  <!-- Announcement Bar -->
+  <div class="bg-matte text-warmWhite overflow-hidden">
+    <div class="animate-marquee py-2.5 whitespace-nowrap">
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ Free Worldwide Shipping on Orders Over $500 ✦</span>
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ New Collection: Ramadan Elegance Now Available ✦</span>
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ Complimentary Gift Wrapping on All Orders ✦</span>
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ Free Worldwide Shipping on Orders Over $500 ✦</span>
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ New Collection: Ramadan Elegance Now Available ✦</span>
+      <span class="font-body text-xs tracking-[0.25em] uppercase px-12">✦ Complimentary Gift Wrapping on All Orders ✦</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="sticky top-0 z-50 transition-all duration-500">
+    <div class="bg-warmWhite/90 backdrop-blur-xl border-b border-softGray/50">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div class="flex items-center justify-between h-20">
+          <!-- Left Nav -->
+          <div class="hidden lg:flex items-center gap-8">
+            <a href="#collections" class="nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">Collections</a>
+            <a href="#products" class="nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">New Arrivals</a>
+            <a href="#categories" class="nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">Modest Wear</a>
+            <a href="#" class="nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">Men's</a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button id="menuBtn" class="lg:hidden" onclick="toggleMenu()">
+            <i data-lucide="menu" class="w-6 h-6 text-matte"></i>
+          </button>
+
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3">
+            <div class="at-monogram hidden md:flex items-center justify-center">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22" cy="22" r="21" stroke="#B8963E" stroke-width="0.8" opacity="0.4"/>
+                <path d="M14 30V14h2.5l7 11.5V14H26v16h-2.5L16.5 18.5V30H14z" fill="#B8963E" opacity="0.9"/>
+                <circle cx="22" cy="22" r="8" stroke="#B8963E" stroke-width="0.4" opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="font-display text-2xl md:text-3xl tracking-[0.15em] text-matte">AL TUQA</span>
+              <span class="font-elegant text-[10px] tracking-[0.3em] text-gold mt-0.5">Rooted in Faith, Styled with Grace</span>
+            </div>
+          </a>
+
+          <!-- Right Nav -->
+          <div class="flex items-center gap-5">
+            <a href="#story" class="hidden lg:block nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">About</a>
+            <a href="#" class="hidden lg:block nav-link font-body text-xs tracking-[0.2em] uppercase text-matte hover:text-gold transition-colors">Contact</a>
+            <div class="w-px h-5 bg-softGray hidden lg:block"></div>
+            <button class="relative group" aria-label="Search">
+              <i data-lucide="search" class="w-5 h-5 text-matte group-hover:text-gold transition-colors"></i>
+            </button>
+            <button class="relative group hidden md:block" aria-label="Account">
+              <i data-lucide="user" class="w-5 h-5 text-matte group-hover:text-gold transition-colors"></i>
+            </button>
+            <button class="relative group" aria-label="Wishlist">
+              <i data-lucide="heart" class="w-5 h-5 text-matte group-hover:text-gold transition-colors"></i>
+              <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-gold text-white text-[9px] font-body flex items-center justify-center rounded-full">2</span>
+            </button>
+            <button class="relative group" aria-label="Cart" onclick="toggleCart()">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-matte group-hover:text-gold transition-colors"></i>
+              <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-gold text-white text-[9px] font-body flex items-center justify-center rounded-full" id="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-warmWhite">
+    <div class="flex items-center justify-between px-6 h-20 border-b border-softGray/50">
+      <span class="font-display text-2xl tracking-[0.15em] text-matte">AL TUQA</span>
+      <button onclick="toggleMenu()">
+        <i data-lucide="x" class="w-6 h-6 text-matte"></i>
+      </button>
+    </div>
+    <div class="flex flex-col px-8 pt-8 gap-6">
+      <a href="#" class="font-display text-3xl text-matte hover:text-gold transition-colors" onclick="toggleMenu()">Collections</a>
+      <a href="#" class="font-display text-3xl text-matte hover:text-gold transition-colors" onclick="toggleMenu()">New Arrivals</a>
+      <a href="#" class="font-display text-3xl text-matte hover:text-gold transition-colors" onclick="toggleMenu()">Modest Wear</a>
+      <a href="#" class="font-display text-3xl text-matte hover:text-gold transition-colors" onclick="toggleMenu()">About</a>
+      <a href="#" class="font-display text-3xl text-matte hover:text-gold transition-colors" onclick="toggleMenu()">Contact</a>
+      <div class="gold-divider mt-4"></div>
+      <a href="#" class="font-body text-sm tracking-[0.15em] uppercase text-muted mt-2">My Account</a>
+      <a href="#" class="font-body text-sm tracking-[0.15em] uppercase text-muted">Wishlist</a>
+    </div>
+  </div>
+
+  <!-- Mini Cart Sidebar -->
+  <div id="cartSidebar" class="fixed inset-0 z-[70] pointer-events-none">
+    <div id="cartOverlay" class="absolute inset-0 bg-matte/40 opacity-0 transition-opacity duration-300" onclick="toggleCart()"></div>
+    <div id="cartPanel" class="absolute right-0 top-0 h-full w-full max-w-md bg-warmWhite shadow-2xl transform translate-x-full transition-transform duration-400 ease-out">
+      <div class="flex flex-col h-full">
+        <div class="flex items-center justify-between px-8 py-6 border-b border-softGray/50">
+          <h3 class="font-display text-xl tracking-wider">SHOPPING BAG</h3>
+          <button onclick="toggleCart()" aria-label="Close cart">
+            <i data-lucide="x" class="w-5 h-5 text-matte hover:text-gold transition-colors"></i>
+          </button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto px-8 py-6">
+          <div id="emptyCart" class="flex flex-col items-center justify-center h-full text-center">
+            <i data-lucide="shopping-bag" class="w-16 h-16 text-softGray mb-4"></i>
+            <p class="font-display text-xl text-muted mb-2">Your bag is empty</p>
+            <p class="font-body text-sm text-muted">Discover our exquisite collections</p>
+          </div>
+        </div>
+        <div id="cartFooter" class="border-t border-softGray/50 px-8 py-6 hidden">
+          <div class="flex justify-between mb-2">
+            <span class="font-body text-sm tracking-wider uppercase text-muted">Subtotal</span>
+            <span class="font-display text-lg" id="cartTotal">$0</span>
+          </div>
+          <p class="font-body text-xs text-muted mb-6">Shipping calculated at checkout</p>
+          <button class="btn-primary w-full py-4 font-body text-xs tracking-[0.25em] uppercase">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[100vh] flex items-center overflow-hidden bg-matte">
+    <div class="absolute inset-0">
+      <img src="http://static.photos/nature/1200x630/77" alt="Hero" class="w-full h-full object-cover opacity-50 img-load" onload="this.classList.add('loaded')">
+    </div>
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="islamic-pattern absolute inset-0 opacity-30"></div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 w-full">
+      <div class="max-w-3xl">
+        <div class="animate-fade-in delay-200" style="opacity:0">
+          <span class="font-elegant text-lg md:text-xl tracking-[0.3em] text-goldLight">✦ Ramadan Collection 2025 ✦</span>
+        </div>
+        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-white leading-[1.1] mt-6 animate-fade-in-up delay-300" style="opacity:0">
+          Grace in<br>
+          <em class="text-goldLight">Every</em><br>
+          Thread
+        </h1>
+        <p class="font-body text-base md:text-lg text-white/70 mt-8 max-w-lg leading-relaxed animate-fade-in delay-500" style="opacity:0">
+          Designed for the modern modest woman — where faith meets elegance, and every garment is crafted with devotion and grace.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-10 animate-fade-in-up delay-600" style="opacity:0">
+          <a href="#collections" class="btn-gold px-10 py-4 font-body text-xs tracking-[0.25em] uppercase inline-block">
+            Shop Collection
+          </a>
+          <a href="#products" class="border border-white/30 text-white px-10 py-4 font-body text-xs tracking-[0.25em] uppercase hover:bg-white/10 transition-all inline-block">
+            Explore New Arrivals
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-in delay-800" style="opacity:0">
+      <div class="flex flex-col items-center gap-3">
+        <span class="font-body text-[10px] tracking-[0.3em] uppercase text-white/50">Scroll</span>
+        <div class="w-px h-12 bg-gradient-to-b from-goldLight/60 to-transparent" style="animation: gentlePulse 3s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Values -->
+  <section class="bg-warmWhite py-16 md:py-20 border-b border-softGray/50">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        <div class="reveal text-center" style="transition-delay: 0.1s;">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="gem" class="w-6 h-6 text-gold"></i>
+          </div>
+          <h4 class="font-display text-base md:text-lg text-matte mb-2">Premium Fabrics</h4>
+          <p class="font-body text-xs text-muted leading-relaxed">Only the finest materials sourced globally</p>
+        </div>
+        <div class="reveal text-center" style="transition-delay: 0.2s;">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="hand-heart" class="w-6 h-6 text-gold"></i>
+          </div>
+          <h4 class="font-display text-base md:text-lg text-matte mb-2">Faith-Centered</h4>
+          <p class="font-body text-xs text-muted leading-relaxed">Inspired by Islamic values & modesty</p>
+        </div>
+        <div class="reveal text-center" style="transition-delay: 0.3s;">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="moon-star" class="w-6 h-6 text-gold"></i>
+          </div>
+          <h4 class="font-display text-base md:text-lg text-matte mb-2">Modest Design</h4>
+          <p class="font-body text-xs text-muted leading-relaxed">Elegant contemporary fashion with purpose</p>
+        </div>
+        <div class="reveal text-center" style="transition-delay: 0.4s;">
+          <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center">
+            <i data-lucide="heart-handshake" class="w-6 h-6 text-gold"></i>
+          </div>
+          <h4 class="font-display text-base md:text-lg text-matte mb-2">Ethical Craft</h4>
+          <p class="font-body text-xs text-muted leading-relaxed">Sustainable & responsible fashion</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections Section -->
+  <section id="collections" class="py-20 md:py-32 bg-warmWhite">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 reveal">
+        <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Curated For You</span>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-matte mt-4">Collections</h2>
+        <div class="gold-divider mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <!-- Collection 1 -->
+        <div class="collection-card relative overflow-hidden aspect-[3/4] cursor-pointer reveal-scale" style="transition-delay: 0.1s;">
+          <img src="http://static.photos/people/640x360/22" alt="Ramadan Elegance" class="collection-img w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+          <div class="collection-overlay absolute inset-0 bg-matte/25"></div>
+          <div class="absolute inset-0 flex flex-col justify-end p-8">
+            <span class="font-body text-[10px] tracking-[0.3em] uppercase text-white/70 mb-2">✦ New Season</span>
+            <h3 class="font-display text-2xl md:text-3xl text-white mb-3">Ramadan Elegance</h3>
+            <a href="#" class="inline-flex items-center gap-2 text-goldLight font-body text-xs tracking-[0.2em] uppercase group">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collection 2 -->
+        <div class="collection-card relative overflow-hidden aspect-[3/4] cursor-pointer reveal-scale" style="transition-delay: 0.25s;">
+          <img src="http://static.photos/people/640x360/45" alt="Modest Luxe" class="collection-img w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+          <div class="collection-overlay absolute inset-0 bg-matte/25"></div>
+          <div class="absolute inset-0 flex flex-col justify-end p-8">
+            <span class="font-body text-[10px] tracking-[0.3em] uppercase text-white/70 mb-2">✦ Signature</span>
+            <h3 class="font-display text-2xl md:text-3xl text-white mb-3">Modest Luxe</h3>
+            <a href="#" class="inline-flex items-center gap-2 text-goldLight font-body text-xs tracking-[0.2em] uppercase group">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collection 3 -->
+        <div class="collection-card relative overflow-hidden aspect-[3/4] cursor-pointer reveal-scale" style="transition-delay: 0.4s;">
+          <img src="http://static.photos/people/640x360/120" alt="Prayer Wear" class="collection-img w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+          <div class="collection-overlay absolute inset-0 bg-matte/25"></div>
+          <div class="absolute inset-0 flex flex-col justify-end p-8">
+            <span class="font-body text-[10px] tracking-[0.3em] uppercase text-white/70 mb-2">✦ Sacred</span>
+            <h3 class="font-display text-2xl md:text-3xl text-white mb-3">Prayer Wear</h3>
+            <a href="#" class="inline-flex items-center gap-2 text-goldLight font-body text-xs tracking-[0.2em] uppercase group">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Section -->
+  <section class="py-20 md:py-32 bg-cream">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal-left">
+          <div class="relative">
+            <img src="http://static.photos/nature/640x360/33" alt="Editorial" class="w-full aspect-[4/5] object-cover img-load" onload="this.classList.add('loaded')">
+            <div class="absolute -bottom-6 -right-6 md:-bottom-8 md:-right-8 bg-matte p-6 md:p-8 max-w-[200px]">
+              <span class="font-display text-4xl md:text-5xl text-gold">15</span>
+              <p class="font-body text-xs tracking-[0.2em] uppercase text-white/70 mt-1">Years of Excellence</p>
+            </div>
+            <div class="absolute top-6 left-6 w-16 h-16 border border-gold/30 flex items-center justify-center">
+              <span class="font-elegant text-xs text-gold text-center leading-tight">EST<br>2010</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Our Heritage</span>
+          <h2 class="font-display text-4xl md:text-5xl text-matte mt-4 leading-tight">Inspired by Faith,<br><em class="text-gold">Designed with Grace</em></h2>
+          <div class="gold-divider mt-8 mb-8"></div>
+          <p class="font-body text-sm md:text-base text-muted leading-relaxed mb-6">
+            Al Tuqa was created to celebrate the beauty of modesty through elegant modern fashion inspired by Islamic values. We believe that dressing modestly should never mean compromising on style or confidence.
+          </p>
+          <p class="font-body text-sm md:text-base text-muted leading-relaxed mb-8">
+            Our artisans weave centuries of Islamic artistic tradition into contemporary silhouettes — creating pieces that honor our heritage, embrace simplicity, and empower the modern modest woman to express her faith with elegance.
+          </p>
+          <a href="#" class="btn-primary inline-block px-10 py-4 font-body text-xs tracking-[0.25em] uppercase">
+            Discover Our Story
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="py-20 md:py-32 bg-warmWhite">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+        <div class="reveal">
+          <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Handpicked</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-matte mt-4">New Arrivals</h2>
+        </div>
+        <a href="#" class="reveal mt-4 md:mt-0 inline-flex items-center gap-2 text-matte font-body text-xs tracking-[0.2em] uppercase group hover:text-gold transition-colors">
+          <span>View All</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6" id="productGrid">
+        <!-- Products will be injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Wide Banner Section -->
+  <section class="relative h-[60vh] md:h-[80vh] overflow-hidden">
+    <img src="http://static.photos/nature/1200x630/99" alt="Campaign" class="w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+    <div class="absolute inset-0 bg-gradient-to-r from-matte/70 via-matte/40 to-transparent"></div>
+    <div class="islamic-pattern absolute inset-0 opacity-20"></div>
+    <div class="absolute inset-0 flex items-center">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 w-full">
+        <div class="max-w-xl reveal-left">
+          <span class="font-elegant text-sm tracking-[0.3em] uppercase text-goldLight mb-4 block">✦ Limited Edition ✦</span>
+          <h2 class="font-display text-4xl md:text-6xl text-white leading-tight">The Eid<br><em class="shimmer-text">Capsule</em></h2>
+          <p class="font-body text-sm text-white/70 mt-6 max-w-sm leading-relaxed">An exclusive capsule of 12 pieces celebrating the spirit of Eid. Crafted with devotion, worn with gratitude.</p>
+          <a href="#" class="btn-gold inline-block px-10 py-4 font-body text-xs tracking-[0.25em] uppercase mt-8">
+            Shop Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="py-20 md:py-32 bg-warmWhite">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 reveal">
+        <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Browse By Category</span>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-matte mt-4">Shop Modest</h2>
+        <div class="gold-divider mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.05s;">
+          <img src="http://static.photos/people/640x360/11" alt="Abayas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Abayas</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">24 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.1s;">
+          <img src="http://static.photos/people/640x360/55" alt="Hijabs" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Hijabs</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">36 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.15s;">
+          <img src="http://static.photos/people/640x360/100" alt="Khimars" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Khimars</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">15 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.2s;">
+          <img src="http://static.photos/people/640x360/77" alt="Modest Dresses" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Dresses</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">18 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.25s;">
+          <img src="http://static.photos/nature/640x360/88" alt="Prayer Wear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Prayer Wear</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">12 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.3s;">
+          <img src="http://static.photos/people/640x360/90" alt="Men's Modest Wear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Men's</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">20 Items</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" class="group reveal-scale relative overflow-hidden aspect-[3/4] cursor-pointer" style="transition-delay: 0.35s;">
+          <img src="http://static.photos/people/640x360/98" alt="Accessories" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/30 group-hover:bg-matte/40 transition-all duration-300"></div>
+          <div class="absolute inset-0 flex items-end p-4 md:p-6">
+            <div>
+              <h3 class="font-display text-base md:text-xl text-white">Accessories</h3>
+              <span class="font-body text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-goldLight mt-1 block">42 Items</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story / Philosophy Section -->
+  <section id="story" class="py-20 md:py-32 bg-matte text-white overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal-left order-2 lg:order-1">
+          <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Our Philosophy</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight">
+            Modesty.<br>Elegance.<br><em class="text-gold">Confidence.</em>
+          </h2>
+          <div class="w-16 h-px bg-gold mt-8 mb-8"></div>
+          <p class="font-body text-sm text-white/60 leading-relaxed mb-6">
+            Al Tuqa was created to celebrate the beauty of modesty through elegant modern fashion inspired by Islamic values. We believe that true elegance comes from simplicity, faith, and the quiet confidence of a woman who knows her identity.
+          </p>
+          <p class="font-body text-sm text-white/60 leading-relaxed mb-8">
+            Our designs draw from the rich tapestry of Islamic art — from the geometric patterns of the Alhambra to the flowing calligraphy of Ottoman manuscripts — weaving centuries of tradition into contemporary silhouettes that honor our faith.
+          </p>
+          <div class="grid grid-cols-3 gap-8">
+            <div>
+              <span class="font-display text-3xl text-gold shimmer-text">500+</span>
+              <p class="font-body text-xs tracking-wider uppercase text-white/40 mt-1">Designs</p>
+            </div>
+            <div>
+              <span class="font-display text-3xl text-gold shimmer-text">42</span>
+              <p class="font-body text-xs tracking-wider uppercase text-white/40 mt-1">Countries</p>
+            </div>
+            <div>
+              <span class="font-display text-3xl text-gold shimmer-text">15K+</span>
+              <p class="font-body text-xs tracking-wider uppercase text-white/40 mt-1">Happy Clients</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right order-1 lg:order-2">
+          <div class="relative">
+            <img src="http://static.photos/people/640x360/66" alt="Philosophy" class="w-full aspect-[4/5] object-cover img-load" onload="this.classList.add('loaded')">
+            <div class="absolute inset-0 border border-gold/20 translate-x-4 translate-y-4 -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 md:py-32 bg-cream">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 reveal">
+        <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Kind Words</span>
+        <h2 class="font-display text-4xl md:text-5xl text-matte mt-4">What Our Clients Say</h2>
+        <div class="gold-divider mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="reveal bg-warmWhite p-8 md:p-10" style="transition-delay: 0.1s;">
+          <div class="flex gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+          </div>
+          <p class="font-elegant text-lg text-matte/80 leading-relaxed mb-6">"The abaya I ordered exceeded all expectations. The fabric, the detailing — everything is pure luxury. Al Tuqa understands what modest fashion should be."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sand/30 flex items-center justify-center">
+              <span class="font-display text-sm text-gold">FA</span>
+            </div>
+            <div>
+              <p class="font-body text-sm text-matte">Fatima Al-Rashid</p>
+              <p class="font-body text-[11px] text-muted">Dubai, UAE</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal bg-warmWhite p-8 md:p-10" style="transition-delay: 0.25s;">
+          <div class="flex gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+          </div>
+          <p class="font-elegant text-lg text-matte/80 leading-relaxed mb-6">"Finally, a brand that celebrates my identity. The Ramadan collection is breathtaking — elegant, modest, and undeniably chic."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sand/30 flex items-center justify-center">
+              <span class="font-display text-sm text-gold">AK</span>
+            </div>
+            <div>
+              <p class="font-body text-sm text-matte">Aisha Khan</p>
+              <p class="font-body text-[11px] text-muted">London, UK</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal bg-warmWhite p-8 md:p-10" style="transition-delay: 0.4s;">
+          <div class="flex gap-1 mb-6">
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i>
+          </div>
+          <p class="font-elegant text-lg text-matte/80 leading-relaxed mb-6">"I've never felt so confident and beautiful in modest wear. Al Tuqa has redefined my wardrobe and my relationship with fashion."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sand/30 flex items-center justify-center">
+              <span class="font-display text-sm text-gold">NH</span>
+            </div>
+            <div>
+              <p class="font-body text-sm text-matte">Noor Hassan</p>
+              <p class="font-body text-[11px] text-muted">Kuala Lumpur, MY</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="relative py-24 md:py-32 overflow-hidden">
+    <img src="http://static.photos/abstract/1200x630/44" alt="Newsletter BG" class="absolute inset-0 w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+    <div class="absolute inset-0 bg-matte/80"></div>
+    <div class="islamic-pattern absolute inset-0 opacity-10"></div>
+    <div class="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <span class="font-elegant text-sm tracking-[0.3em] uppercase text-goldLight">Stay Connected</span>
+        <h2 class="font-display text-4xl md:text-5xl text-white mt-4">Join the Al Tuqa Family</h2>
+        <p class="font-body text-sm text-white/60 mt-4 leading-relaxed">Be the first to discover new collections, exclusive offers, and stories from our atelier.</p>
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 mt-10" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="Enter your email address" required
+            class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/40 px-6 py-4 font-body text-sm focus:outline-none focus:border-gold/50 transition-colors backdrop-blur-sm">
+          <button type="submit" class="btn-gold px-10 py-4 font-body text-xs tracking-[0.25em] uppercase whitespace-nowrap">
+            Subscribe
+          </button>
+        </form>
+        <p class="font-body text-[11px] text-white/30 mt-4">By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Feed -->
+  <section class="py-20 md:py-28 bg-warmWhite">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12 reveal">
+        <span class="font-elegant text-sm tracking-[0.3em] uppercase text-gold">Follow Us</span>
+        <h2 class="font-display text-4xl md:text-5xl text-matte mt-4">@altuqa</h2>
+        <div class="gold-divider mx-auto mt-6"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <a href="#" class="group relative overflow-hidden aspect-square reveal-scale" style="transition-delay: 0.1s;">
+          <img src="http://static.photos/abstract/640x360/1" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/0 group-hover:bg-matte/40 transition-all duration-300 flex items-center justify-center">
+            <i data-lucide="instagram" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+          </div>
+        </a>
+        <a href="#" class="group relative overflow-hidden aspect-square reveal-scale" style="transition-delay: 0.2s;">
+          <img src="http://static.photos/minimal/640x360/2" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/0 group-hover:bg-matte/40 transition-all duration-300 flex items-center justify-center">
+            <i data-lucide="instagram" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+          </div>
+        </a>
+        <a href="#" class="group relative overflow-hidden aspect-square reveal-scale" style="transition-delay: 0.3s;">
+          <img src="http://static.photos/vintage/640x360/3" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/0 group-hover:bg-matte/40 transition-all duration-300 flex items-center justify-center">
+            <i data-lucide="instagram" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+          </div>
+        </a>
+        <a href="#" class="group relative overflow-hidden aspect-square reveal-scale" style="transition-delay: 0.4s;">
+          <img src="http://static.photos/cosmetic/640x360/4" alt="Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 img-load" onload="this.classList.add('loaded')">
+          <div class="absolute inset-0 bg-matte/0 group-hover:bg-matte/40 transition-all duration-300 flex items-center justify-center">
+            <i data-lucide="instagram" class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-matte text-white/70 pt-20 md:pt-28 pb-8">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16 mb-16">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="at-monogram flex items-center justify-center flex-shrink-0">
+              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22" cy="22" r="21" stroke="#B8963E" stroke-width="0.8" opacity="0.4"/>
+                <path d="M14 30V14h2.5l7 11.5V14H26v16h-2.5L16.5 18.5V30H14z" fill="#B8963E" opacity="0.9"/>
+                <circle cx="22" cy="22" r="8" stroke="#B8963E" stroke-width="0.4" opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display text-3xl tracking-[0.15em] text-white">AL TUQA</span>
+              <span class="font-elegant text-[10px] tracking-[0.25em] text-gold mt-0.5">Rooted in Faith, Styled with Grace</span>
+            </div>
+          </div>
+          <p class="font-body text-sm leading-relaxed text-white/50 mb-6">
+            Celebrating the beauty of modesty through elegant modern fashion inspired by Islamic values. Elegance in modesty since 2010.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" aria-label="Twitter">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-gold hover:text-gold transition-colors" aria-label="Pinterest">
+              <i data-lucide="pin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display text-base tracking-wider text-white mb-6">Shop</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">New Arrivals</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Abayas</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Hijabs & Khimars</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Modest Dresses</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Prayer Wear</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Men's Modest Wear</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Information -->
+        <div>
+          <h4 class="font-display text-base tracking-wider text-white mb-6">About</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Our Story</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Faith & Values</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Sustainability</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Artisan Partners</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Press & Media</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div>
+          <h4 class="font-display text-base tracking-wider text-white mb-6">Customer Care</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Shipping Info</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Returns & Exchanges</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Size Guide</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">FAQ</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="font-body text-sm text-white/50 hover:text-gold transition-colors">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Payment Icons -->
+      <div class="border-t border-white/10 pt-8 pb-4">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-6">
+            <span class="font-body text-[11px] tracking-wider uppercase text-white/30">Accepted Payments</span>
+            <div class="flex gap-4">
+              <div class="bg-white/10 px-3 py-1.5 text-[11px] font-body text-white/50">Visa</div>
+              <div class="bg-white/10 px-3 py-1.5 text-[11px] font-body text-white/50">Mastercard</div>
+              <div class="bg-white/10 px-3 py-1.5 text-[11px] font-body text-white/50">Amex</div>
+              <div class="bg-white/10 px-3 py-1.5 text-[11px] font-body text-white/50">PayPal</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <i data-lucide="globe" class="w-4 h-4 text-white/30"></i>
+            <select class="bg-transparent font-body text-xs text-white/50 border-none focus:outline-none cursor-pointer">
+              <option>USD - US Dollar</option>
+              <option>AED - Dirham</option>
+              <option>GBP - Pound</option>
+              <option>EUR - Euro</option>
+              <option>SAR - Riyal</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-white/10 mt-4 pt-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="font-body text-[11px] text-white/30">© 2025 Al Tuqa. All rights reserved. Elegance in Modesty.</p>
+          <p class="font-elegant text-sm text-white/20">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-[80] bg-matte/95 backdrop-blur-xl hidden">
+    <div class="max-w-3xl mx-auto px-6 pt-32">
+      <div class="flex items-center justify-between mb-12">
+        <span class="font-display text-2xl tracking-wider text-white">Search</span>
+        <button onclick="toggleSearch()" aria-label="Close search">
+          <i data-lucide="x" class="w-6 h-6 text-white/70 hover:text-gold transition-colors"></i>
+        </button>
+      </div>
+      <div class="relative">
+        <input type="text" id="searchInput" placeholder="What are you looking for?"
+          class="w-full bg-transparent border-b border-white/20 text-white font-display text-3xl md:text-5xl placeholder-white/20 focus:outline-none focus:border-gold/50 pb-4 transition-colors">
+        <i data-lucide="search" class="absolute right-0 top-1/2 -translate-y-1/2 w-6 h-6 text-white/30"></i>
+      </div>
+      <div class="mt-12">
+        <span class="font-body text-[10px] tracking-[0.3em] uppercase text-white/30">Popular Searches</span>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="#" class="border border-white/20 px-4 py-2 font-body text-xs text-white/60 hover:border-gold hover:text-gold transition-colors">Abayas</a>
+          <a href="#" class="border border-white/20 px-4 py-2 font-body text-xs text-white/60 hover:border-gold hover:text-gold transition-colors">Ramadan</a>
+          <a href="#" class="border border-white/20 px-4 py-2 font-body text-xs text-white/60 hover:border-gold hover:text-gold transition-colors">Hijab</a>
+          <a href="#" class="border border-white/20 px-4 py-2 font-body text-xs text-white/60 hover:border-gold hover:text-gold transition-colors">Bridal</a>
+          <a href="#" class="border border-white/20 px-4 py-2 font-body text-xs text-white/60 hover:border-gold hover:text-gold transition-colors">Modest Wear</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize Lucide
+    lucide.createIcons();
+
+    // ===================== PRODUCT DATA =====================
+    const products = [
+      {
+        id: 1,
+        name: "Sahara Abaya",
+        category: "Abayas",
+        price: 385,
+        image: "http://static.photos/people/640x360/15",
+        badge: "New",
+        colors: ["#1a1a1a", "#C4B098", "#5C4B3A"]
+      },
+      {
+        id: 2,
+        name: "Noor Silk Hijab",
+        category: "Hijabs",
+        price: 89,
+        image: "http://static.photos/cosmetic/640x360/20",
+        badge: null,
+        colors: ["#D4B86A", "#FAF8F5", "#8A8580"]
+      },
+      {
+        id: 3,
+        name: "Layla Modest Dress",
+        category: "Modest Dresses",
+        price: 520,
+        image: "http://static.photos/people/640x360/30",
+        badge: "Best Seller",
+        colors: ["#1a1a1a", "#3D5A4C"]
+      },
+      {
+        id: 4,
+        name: "Rimal Khimar",
+        category: "Khimars",
+        price: 195,
+        image: "http://static.photos/nature/640x360/40",
+        badge: null,
+        colors: ["#C4B098", "#FAF8F5", "#1a1a1a"]
+      },
+      {
+        id: 5,
+        name: "Iman Prayer Set",
+        category: "Prayer Wear",
+        price: 165,
+        image: "http://static.photos/people/640x360/50",
+        badge: "Limited",
+        colors: ["#FAF8F5", "#B8963E"]
+      },
+      {
+        id: 6,
+        name: "Amani Jilbab",
+        category: "Abayas",
+        price: 395,
+        image: "http://static.photos/people/640x360/60",
+        badge: null,
+        colors: ["#5C4B3A", "#1a1a1a"]
+      },
+      {
+        id: 7,
+        name: "Tariq Thobe",
+        category: "Men's Modest Wear",
+        price: 320,
+        image: "http://static.photos/people/640x360/70",
+        badge: "New",
+        colors: ["#FAF8F5", "#C4B098", "#1a1a1a"]
+      },
+      {
+        id: 8,
+        name: "Yasmin Clutch",
+        category: "Accessories",
+        price: 195,
+        image: "http://static.photos/craft/640x360/80",
+        badge: null,
+        colors: ["#B8963E", "#1a1a1a", "#C4B098"]
+      }
+    ];
+
+    // ===================== CART =====================
+    let cart = [];
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCartUI();
+      showToast(`${product.name} added to bag`);
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById('cart-count');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartFooter = document.getElementById('cartFooter');
+      const emptyCart = document.getElementById('emptyCart');
+      const cartTotal = document.getElementById('cartTotal');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      cartCount.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartFooter.classList.add('hidden');
+        emptyCart.style.display = 'flex';
+        // Clear any product items but keep emptyCart div
+        const existingItems = cartItemsEl.querySelectorAll('.cart-item');
+        existingItems.forEach(el => el.remove());
+      } else {
+        cartFooter.classList.remove('hidden');
+        emptyCart.style.display = 'none';
+        cartTotal.textContent = `$${totalPrice.toLocaleString()}`;
+
+        // Re-render cart items
+        const existingItems = cartItemsEl.querySelectorAll('.cart-item');
+        existingItems.forEach(el => el.remove());
+
+        cart.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'cart-item flex gap-4 mb-6 pb-6 border-b border-softGray/30';
+          div.innerHTML = `
+            <div class="w-20 h-24 bg-softGray/30 overflow-hidden flex-shrink-0">
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display text-sm text-matte truncate">${item.name}</h4>
+              <p class="font-body text-[11px] text-muted mt-0.5">${item.category}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center gap-3">
+                  <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 border border-softGray flex items-center justify-center text-matte hover:border-gold transition-colors text-xs">−</button>
+                  <span class="font-body text-sm text-matte">${item.quantity}</span>
+                  <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 border border-softGray flex items-center justify-center text-matte hover:border-gold transition-colors text-xs">+</button>
+                </div>
+                <span class="font-display text-sm text-matte">$${item.price * item.quantity}</span>
+              </div>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="self-start" aria-label="Remove item">
+              <i data-lucide="x" class="w-4 h-4 text-muted hover:text-matte transition-colors"></i>
+            </button>
+          `;
+          cartItemsEl.appendChild(div);
+        });
+        lucide.createIcons();
+      }
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+          return;
+        }
+        updateCartUI();
+      }
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cartSidebar');
+      const overlay = document.getElementById('cartOverlay');
+      const panel = document.getElementById('cartPanel');
+      const isOpen = sidebar.classList.contains('pointer-events-auto');
+
+      if (isOpen) {
+        overlay.classList.remove('opacity-100');
+        overlay.classList.add('opacity-0');
+        panel.style.transform = 'translateX(100%)';
+        sidebar.classList.remove('pointer-events-auto');
+        sidebar.classList.add('pointer-events-none');
+      } else {
+        sidebar.classList.remove('pointer-events-none');
+        sidebar.classList.add('pointer-events-auto');
+        overlay.classList.remove('opacity-0');
+        overlay.classList.add('opacity-100');
+        panel.style.transform = 'translateX(0)';
+      }
+    }
+
+    // ===================== PRODUCT GRID =====================
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map((product, index) => `
+        <div class="product-card reveal-scale" style="transition-delay: ${0.1 + index * 0.08}s;">
+          <div class="relative overflow-hidden bg-softGray/30 aspect-[3/4] mb-4 cursor-pointer">
+            <img src="${product.image}" alt="${product.name}" class="product-img w-full h-full object-cover img-load" onload="this.classList.add('loaded')">
+            <div class="product-overlay absolute inset-0 bg-matte/10 flex items-center justify-center">
+              <button onclick="addToCart(${product.id})" class="quick-view bg-white text-matte px-6 py-3 font-body text-[11px] tracking-[0.2em] uppercase hover:bg-matte hover:text-white transition-colors">
+                Add to Bag
+              </button>
+            </div>
+            ${product.badge ? `<span class="absolute top-3 left-3 bg-matte text-white font-body text-[10px] tracking-[0.15em] uppercase px-3 py-1.5">${product.badge}</span>` : ''}
+            <button onclick="event.stopPropagation(); toggleWishlist(${product.id})" class="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-white transition-all wishlist-btn" aria-label="Add to wishlist">
+              <i data-lucide="heart" class="w-4 h-4 text-matte"></i>
+            </button>
+          </div>
+          <div class="px-1">
+            <div class="flex gap-2 mb-2">
+              ${product.colors.map(color => `<span class="w-3 h-3 rounded-full border border-matte/10" style="background:${color}"></span>`).join('')}
+            </div>
+            <h3 class="font-display text-base md:text-lg text-matte">${product.name}</h3>
+            <p class="font-body text-[11px] tracking-wider uppercase text-muted mt-0.5">${product.category}</p>
+            <p class="font-display text-lg text-matte mt-2">$${product.price}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    renderProducts();
+
+    // ===================== MOBILE MENU =====================
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    // ===================== SEARCH MODAL =====================
+    function toggleSearch() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Search button click
+    document.querySelector('[aria-label="Search"]').addEventListener('click', toggleSearch);
+
+    // ===================== NEWSLETTER =====================
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const form = e.target;
+      const email = form.querySelector('input').value;
+      form.querySelector('input').value = '';
+      showToast('Welcome to Al Tuqa! ✨');
+    }
+
+    // ===================== TOAST =====================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast bg-matte text-white px-6 py-4 font-body text-sm tracking-wider shadow-lg flex items-center gap-3';
+      toast.innerHTML = `
+        <i data-lucide="check-circle" class="w-4 h-4 text-gold flex-shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ===================== WISHLIST TOGGLE =====================
+    function toggleWishlist(productId) {
+      showToast('Added to wishlist ♡');
+    }
+
+    // ===================== SCROLL REVEAL =====================
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ===================== NAVBAR SCROLL =====================
+    let lastScroll = 0;
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll > 100) {
+        navbar.querySelector('div').classList.add('shadow-lg');
+      } else {
+        navbar.querySelector('div').classList.remove('shadow-lg');
+      }
+
+      lastScroll = currentScroll;
+    });
+
+    // ===================== CUSTOM CURSOR =====================
+    const cursor = document.getElementById('cursor');
+
+    if (window.innerWidth > 768) {
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+
+      const hoverElements = document.querySelectorAll('a, button, .product-card, .collection-card');
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
+    }
+
+    // ===================== SMOOTH ANCHOR SCROLLING =====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // ===================== KEYBOARD SHORTCUTS =====================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        // Close mobile menu
+        const menu = document.getElementById('mobileMenu');
+        if (menu.classList.contains('open')) toggleMenu();
+        // Close search
+        const search = document.getElementById('searchModal');
+        if (!search.classList.contains('hidden')) toggleSearch();
+        // Close cart
+        const cartSidebar = document.getElementById('cartSidebar');
+        if (cartSidebar.classList.contains('pointer-events-auto')) toggleCart();
+      }
+    });
+  </script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
